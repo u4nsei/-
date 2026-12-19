@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>담배꽁초 위험지도 | 천호·성내·둔촌·잠실</title>
+  <meta name="description" content="강동구 천호·성내·둔촌과 송파구 잠실에서 직접 찾은 담배꽁초 위험 장소 9곳의 지도, 현장 사진, 담배 성분과 행동강령 안내.">
+  <meta name="theme-color" content="#1d5e45">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">환경 탐구 과제</p>
+    <h1>담배꽁초 위험지도</h1>
+    <p class="lead">강동구 천호·성내·둔촌과 송파구 잠실에서 직접 찾은 담배꽁초가 많이 버려지는 곳 9곳을 기록했습니다. 지도에서 장소를 누르면 현장 사진과 주의할 점, 담배 성분과 지나갈 때의 행동강령을 볼 수 있습니다.</p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="페이지 구성">
+  <div class="wrap tabs-inner">
+    <a href="#map" class="tab is-active" data-tab="map" aria-current="page">위험지도</a>
+    <a href="#info" class="tab" data-tab="info">정보 · 행동강령</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ===================== 1. 위험지도 ===================== -->
+  <section id="panel-map" class="panel" aria-label="위험지도">
+
+    <div class="chips" role="group" aria-label="동네별 보기">
+      <button type="button" class="chip is-active" data-area="all">전체 <span class="chip-count">9</span></button>
+      <button type="button" class="chip" data-area="cheonho"><i class="dot" style="background:#c4472f"></i>천호동 <span class="chip-count">5</span></button>
+      <button type="button" class="chip" data-area="seongnae"><i class="dot" style="background:#a96c16"></i>성내·둔촌동 <span class="chip-count">3</span></button>
+      <button type="button" class="chip" data-area="jamsil"><i class="dot" style="background:#2f6388"></i>잠실 <span class="chip-count">1</span></button>
+    </div>
+
+    <div class="map-layout">
+      <div class="map-col">
+        <div class="map-frame">
+          <div id="map" role="application" aria-label="담배꽁초 위험지도. 핀을 누르면 장소 정보가 열립니다."></div>
+          <div id="pick-banner" class="pick-banner" hidden>
+            <span>지도를 눌러 제보할 위치를 지정하세요.</span>
+            <button type="button" id="pick-cancel" class="btn small">취소</button>
+          </div>
+        </div>
+        <p class="map-note">지도 데이터: © OpenStreetMap 기여자 · © CARTO. 핀을 누르면 장소 정보가 열립니다.</p>
+
+        <div class="map-legend" aria-hidden="true">
+          <span><i class="dot" style="background:#c4472f"></i>천호동</span>
+          <span><i class="dot" style="background:#a96c16"></i>성내·둔촌동</span>
+          <span><i class="dot" style="background:#2f6388"></i>잠실</span>
+          <span><i class="dot report-dot"></i>내 제보(이 브라우저만)</span>
+        </div>
+      </div>
+
+      <div class="list-col">
+        <div class="list-head">
+          <h2 id="list-title">전체 9곳</h2>
+          <p>카드를 누르면 사진과 자세한 내용이 열립니다.</p>
+        </div>
+        <ol id="place-list" class="place-list"></ol>
+
+        <section class="report-box" aria-labelledby="report-title">
+          <h2 id="report-title">모둠원 추가 제보</h2>
+          <p>현장에서 새로 찾은 곳을 이 브라우저에 임시로 찍어 둘 수 있습니다. <strong>이 브라우저에만 저장</strong>되고 다른 기기나 사이트 방문자에게는 보이지 않습니다. 사이트에 정식으로 올리려면 저장소의 <code>js/data.js</code>에 항목을 추가하세요.</p>
+          <div class="report-actions">
+            <button type="button" id="pick-start" class="btn">지도에서 위치 찍기</button>
+            <span id="pick-status" class="pick-status"></span>
+          </div>
+          <form id="report-form" hidden>
+            <p class="picked-coord">선택한 위치: <span id="picked-coord"></span></p>
+            <label for="report-name">장소 이름
+              <input id="report-name" name="name" maxlength="40" required placeholder="예: 천호역 3번 출구 앞">
+            </label>
+            <label for="report-note">어떤 점이 문제인지
+              <input id="report-note" name="note" maxlength="120" placeholder="예: 저녁마다 건물 입구 앞에 사람이 서서 피움">
+            </label>
+            <div class="report-actions">
+              <button type="submit" class="btn primary">이 브라우저에 저장</button>
+              <button type="button" id="report-cancel" class="btn ghost">취소</button>
+            </div>
+          </form>
+          <ul id="report-list" class="report-list"></ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 2. 정보 · 행동강령 ===================== -->
+  <section id="panel-info" class="panel info" aria-label="정보와 행동강령" hidden>
+
+    <div class="info-intro">
+      <p class="eyebrow">정보 · 행동강령</p>
+      <h2>담배와 담배꽁초가 몸과 환경에 미치는 영향</h2>
+      <p>담배 연기에는 어떤 성분이 들어 있고, 버려진 담배꽁초는 어디로 갈까요. 아래 내용은 보건복지부, 질병관리청, 식품의약품안전처, 환경부 등 공식 자료와 연구 결과를 바탕으로 정리했습니다. 출처는 문서 맨 아래에 있습니다.</p>
+    </div>
+
+    <!-- 주요 수치 -->
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><strong>7,000여 종</strong><span>담배 연기에 들어 있는 화학물질 (WHO·식약처)</span></div>
+      <div class="stat" role="listitem"><strong>70여 종</strong><span>담배 연기에 들어 있는 발암물질 (WHO·식약처)</span></div>
+      <div class="stat" role="listitem"><strong>1,246만 개비</strong><span>하루 평균 길거리에 버려지는 담배꽁초 (환경부 2020 추정)</span></div>
+      <div class="stat" role="listitem"><strong>1개비 / 1L</strong><span>담배꽁초 1개비를 우려낸 물 1L에서 물고기의 50%가 96시간 안에 죽음</span></div>
+    </div>
+
+    <!-- 담배 연기 성분 -->
+    <section class="info-section">
+      <h3>담배 연기의 주요 성분</h3>
+      <p class="sub">담배 연기에는 7,000여 종의 화학물질과 70여 종의 발암물질이 들어 있습니다. 그중에서 대표적인 성분만 추렸습니다.</p>
+
+      <div class="ing-grid">
+        <article class="ing">
+          <h4>니코틴</h4>
+          <p>심장 박동을 빠르게 하고 혈압을 올리며, 중독성이 강해 담배를 끊기 어렵게 만듭니다. 담배 한 개비에서 흡입되는 양은 1mg 안팎이지만, 몸 밖으로 완전히 빠져나가는 데 약 4~5일이 걸립니다.</p>
+          <span class="src-tag">질병관리청 국가건강정보포털</span>
+        </article>
+        <article class="ing">
+          <h4>타르</h4>
+          <p>담배 연기의 입자 성분에서 수분과 니코틴을 뺀 나머지입니다. 수많은 독성·발암물질이 섞여 있고, 폐와 기관지에 직접 달라붙어 표피 세포를 파괴하고 만성 염증을 일으킵니다.</p>
+          <span class="src-tag">식약처 · 질병관리청</span>
+        </article>
+        <article class="ing">
+          <h4>일산화탄소(CO)</h4>
+          <p>산소보다 혈액 속 헤모글로빈에 훨씬 잘 붙어 몸 곳곳에 산소가 덜 공급되게 합니다. 담배 연기가 찬 공간에서 머리가 아프고 멍해지는 것은 일산화탄소 때문입니다.</p>
+          <span class="src-tag">질병관리청 국가건강정보포털</span>
+        </article>
+        <article class="ing">
+          <h4>발암물질</h4>
+          <p>벤젠, 1,3-부타디엔, 포름알데히드, 비소, 카드뮴 등 국제암연구소(IARC)가 1군 발암물질로 분류한 성분이 여러 가지 들어 있습니다. 폐암을 비롯해 후두, 식도, 췌장, 방광 등 여러 장기의 암 위험을 높입니다.</p>
+          <span class="src-tag">식약처 · 질병관리청</span>
+        </article>
+        <article class="ing">
+          <h4>중금속</h4>
+          <p>납, 카드뮴, 비소, 니켈, 크롬, 수은 등이 담배 잎과 연기에 섞여 나옵니다. 몸에 쌓이면 신경, 호흡기, 성장 발달에 영향을 줍니다.</p>
+          <span class="src-tag">식약처 정보공개 대상 성분 목록</span>
+        </article>
+        <article class="ing">
+          <h4>간접흡연</h4>
+          <p>담배를 피우지 않아도 남이 피우는 연기에 노출되면 같은 유해물질을 마시게 됩니다. 야외에서도 흡연자 옆 2.6m 지점의 미세먼지 농도가 70% 오른 사례가 있습니다.</p>
+          <span class="src-tag">중앙일보 2019 (연구 인용)</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 담배꽁초 -->
+    <section class="info-section">
+      <h3>버려진 담배꽁초는 어디로 갈까</h3>
+      <p class="sub">담배꽁초는 작아서 눈에 잘 띄지 않지만, 플라스틱과 독성 물질 덩어리입니다.</p>
+
+      <div class="fact">
+        <h4>필터는 종이가 아니라 플라스틱입니다</h4>
+        <p>담배 필터는 셀룰로오스 아세테이트라는 플라스틱으로 만들어집니다. 환경부는 국내 담배 생산량의 90% 이상이 이 필터를 포함한다고 밝혔습니다. 필터는 햇빛과 물에 오래 노출되면 잘게 부서져 미세플라스틱(미세섬유)이 됩니다. 연구에 따르면 분해되는 데 5~14년 정도 걸립니다.</p>
+      </div>
+
+      <div class="fact">
+        <h4>하루 1,246만 개비가 길에 버려집니다</h4>
+        <p>환경부 연구용역(2020)은 하루 평균 약 1,246만 개비가 길거리에 버려지고, 하루 최소 45만 5천 개비가 바다로 들어가는 것으로 추정했습니다. 이 양이 모두 미세플라스틱이 된다고 가정하면 하루 약 0.14~0.7톤이 국내 바다에 영향을 주는 규모입니다.</p>
+      </div>
+
+      <div class="fact">
+        <h4>물에 녹아 나오는 독성 물질</h4>
+        <p>버려진 꽁초에는 니코틴, 중금속, 다환방향족탄화수소(PAH) 같은 유해물질이 남아 있어 빗물에 녹아 나옵니다. 미국 환경보호청(EPA) 방식의 실험에서 담배꽁초 1개비를 물 1L에 96시간 담가 우려낸 물에 넣은 물고기의 절반 이상이 죽었습니다. 꽁초 1개비가 1,000L의 물을 생물에 해로운 농도까지 오염시킬 수 있다는 연구 결과도 있습니다.</p>
+      </div>
+
+      <div class="fact">
+        <h4>빗물받이에서 바다로</h4>
+        <p>길에 버려진 꽁초는 바람이나 빗물을 타고 빗물받이와 하수구로 들어가 하천과 바다로 흘러갑니다. 한 연구에서는 담배 필터 1개에서 14일 동안 하루 약 100개의 미세섬유가 떨어져 나오는 것으로 측정됐습니다.</p>
+      </div>
+    </section>
+
+    <!-- 행동강령 -->
+    <section class="info-section">
+      <h3>흡연이 많은 곳을 지날 때 행동강령</h3>
+      <p class="sub">위험지도에 찍은 장소처럼 담배 냄새가 잦은 곳을 지날 때 지킬 수칙입니다.</p>
+
+      <ol class="rules">
+        <li>
+          <h4>나가기 전에 지도부터 확인하기</h4>
+          <p>위험지도의 핀을 눌러 흡연자가 모이는 골목과 입구를 먼저 확인합니다. 같은 목적지라도 옆 블록이나 반대편 인도로 우회하면 지날 일이 줄어듭니다.</p>
+        </li>
+        <li>
+          <h4>그 자리에 오래 머물지 않기</h4>
+          <p>담배 연기는 퍼지기 전까지 가까운 곳에 머뭅니다. 연기가 나는 쪽에서는 속도를 내어 지나가고, 건물 입구나 계단 앞에는 서 있지 않습니다.</p>
+        </li>
+        <li>
+          <h4>바람 방향 살피기</h4>
+          <p>바람이 부는 쪽에 서 있으면 연기를 그대로 마시게 됩니다. 바람이 불어오는 방향을 확인하고 연기 나는 자리에서 멀어지는 쪽으로 지나갑니다.</p>
+        </li>
+        <li>
+          <h4>마스크는 보조 수단으로만</h4>
+          <p>KF 마스크는 냄새와 자극을 줄이는 데 도움이 되지만, 담배 연기 속 유해 성분까지 모두 막아 주지는 못합니다. 그 자리를 피하는 것이 가장 먼저입니다.</p>
+        </li>
+        <li>
+          <h4>어린이·호흡기 질환자와 함께라면 더 멀리</h4>
+          <p>키가 작은 어린이는 담배 연기와 배기가스가 머무는 낮은 높이에서 숨을 쉽니다. 유모차를 끌거나 천식 등 호흡기 질환이 있는 사람과 함께라면 다른 길로 돌아갑니다.</p>
+        </li>
+        <li>
+          <h4>몸이 불편하면 바로 자리를 벗어나기</h4>
+          <p>머리가 아프거나 목, 눈이 따가우면 그 자리를 빠져나와 신선한 공기를 마시고 물을 마십니다. 계속 불편하면 주변 어른이나 보건소에 도움을 요청합니다.</p>
+        </li>
+        <li>
+          <h4>금연구역 흡연을 봤다면</h4>
+          <p>어린이공원을 포함한 도시공원, 학교 주변, 버스정류소, 지하철 출입구 등은 금연구역입니다. 금연구역에서 흡연하면 국민건강증진법이나 서울시·자치구 조례에 따라 10만원 과태료가 부과됩니다. 직접 따지기보다 가까운 건물·공원 관리자나 보건소에 알립니다.</p>
+        </li>
+        <li>
+          <h4>담배꽁초 무단투기를 봤다면</h4>
+          <p>무단투기는 폐기물관리법에 따라 5만원 과태료 대상입니다. 안전신문고 앱이나 누리집의 '생활불편 신고 &gt; 쓰레기, 폐기물'에서 위치, 시간, 사진이나 영상을 첨부해 신고할 수 있습니다. 꽁초를 직접 줍는 것은 맨손으로 하지 않습니다.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 신고·도움 -->
+    <section class="info-section">
+      <h3>신고와 도움을 받는 곳</h3>
+      <p class="sub">전화번호와 운영 정보는 2026년 12월 19일 기준 각 기관 홈페이지에서 확인했습니다. 바뀔 수 있으니 이용 전에 확인하세요.</p>
+
+      <div class="contacts">
+        <div class="contact">
+          <h4>금연구역 흡연 단속·신고 (강동구)</h4>
+          <p>강동구청 건강증진과 금연사업팀 <a href="tel:0234256700">02-3425-6700</a><br>강동구보건소 금연클리닉 <a href="tel:0234256750">02-3425-6750</a> (서울 강동구 성내로 45)</p>
+        </div>
+        <div class="contact">
+          <h4>금연구역 흡연 단속·신고 (송파구)</h4>
+          <p>송파구 보건소 금연관리팀 <a href="tel:0221473467">02-2147-3467</a><br>송파구 보건소 금연클리닉 <a href="tel:0221473514">02-2147-3514~8</a> (서울 송파구 올림픽로 326)</p>
+        </div>
+        <div class="contact">
+          <h4>서울 120 다산콜센터</h4>
+          <p>국번 없이 <a href="tel:120">120</a>. 전화나 문자로 서울 지역 불편을 신고하면 관할 자치구 담당 부서로 넘어갑니다. '서울스마트 불편신고(smartreport.seoul.go.kr)'에서도 접수할 수 있습니다.</p>
+        </div>
+        <div class="contact">
+          <h4>안전신문고 (담배꽁초 무단투기)</h4>
+          <p>앱 또는 <a href="https://www.safetyreport.go.kr" target="_blank" rel="noopener">safetyreport.go.kr</a>에서 '신고 &gt; 생활불편 &gt; 쓰레기, 폐기물'을 선택합니다. 투기 장면이 확인되는 사진이나 영상, 위치, 시간을 적어 제출합니다.</p>
+        </div>
+        <div class="contact">
+          <h4>국민신문고</h4>
+          <p><a href="https://www.epeople.go.kr" target="_blank" rel="noopener">epeople.go.kr</a>. 어느 기관에 알려야 할지 모르거나 같은 장소의 금연구역 흡연, 무단투기가 반복될 때 민원으로 남길 수 있습니다.</p>
+        </div>
+        <div class="contact">
+          <h4>금연 상담</h4>
+          <p>보건복지부 금연상담전화 <a href="tel:15449030">1544-9030</a> (무료, 평일 오전 9시~오후 10시, 주말·공휴일 오전 9시~오후 6시). 온라인으로는 금연길라잡이(nosmokeguide.go.kr)에서 상담을 예약할 수 있습니다.</p>
+        </div>
+        <div class="contact">
+          <h4>폭언·위협이 있을 때</h4>
+          <p>흡연을 지적하다 말다툼이나 위협이 생기면 자리를 피하고 <a href="tel:112">112</a>에 도움을 요청합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 사진 안내 -->
+    <section class="info-section">
+      <h3>현장 사진 안내</h3>
+      <p>위험지도의 현장 사진은 2026년 6월(맷돌순두부 옆 골목은 2026년 1월) 네이버 거리뷰 화면을 캡처한 뒤 화면 테두리와 지도 부분을 잘라낸 것입니다. 사진에 나오는 행인의 얼굴은 원본에서 가려져 있습니다. 시간이 지나면 간판이나 가게가 바뀌었을 수 있습니다.</p>
+    </section>
+
+    <!-- 출처 -->
+    <section class="info-section sources" id="sources">
+      <h3>출처</h3>
+      <ol>
+        <li>질병관리청 국가건강정보포털, 「흡연」. <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6764" target="_blank" rel="noopener">health.kdca.go.kr</a></li>
+        <li>식품의약품안전처, 「정보공개 대상 성분 목록」. <a href="https://mfds.go.kr/wpge/m_1269/tobacco/de150101l001.do" target="_blank" rel="noopener">mfds.go.kr</a></li>
+        <li>보건복지부 보도자료, 「담배 유해성분, '10년 만에 공개' 길 열린다」 (2023. 10. 6.). <a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0027&amp;list_no=378471&amp;mid=a10503000000" target="_blank" rel="noopener">mohw.go.kr</a></li>
+        <li>환경부·대한민국 정책브리핑, 「담배꽁초에서 플라스틱 분리해 재활용…환경부·강북구 시범사업」 (2021. 9. 24.). <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148893501" target="_blank" rel="noopener">korea.kr</a></li>
+        <li>그린포스트코리아, 「버려진 담배 속 미세플라스틱의 습격」 (2022. 5. 25.). 환경부 '담배꽁초 관리체계 마련 연구용역 보고서'(2020) 인용. <a href="https://www.greenpostkorea.co.kr/news/articleView.html?idxno=200833" target="_blank" rel="noopener">greenpostkorea.co.kr</a></li>
+        <li>서울경제, 「미세 플라스틱 쏟아내는 담배 꽁초…'담뱃갑에 경고 문구 표기를'」 (2024. 8. 16.). <a href="https://www.sedaily.com/article/13938853" target="_blank" rel="noopener">sedaily.com</a></li>
+        <li>Slaughter E. 외, 「Toxicity of cigarette butts, and their chemical components, to marine and freshwater fish」 (2011), PMC3088407. <a href="https://ncbi.nlm.nih.gov/pmc/articles/PMC3088407/" target="_blank" rel="noopener">ncbi.nlm.nih.gov</a></li>
+        <li>Nitschke T. 외, 「Smokers' behaviour and the toxicity of cigarette filters to aquatic life」, Microplastics and Nanoplastics (2023). <a href="https://link.springer.com/article/10.1186/s43591-022-00050-2" target="_blank" rel="noopener">link.springer.com</a></li>
+        <li>Ecotox Centre, 「Ecotoxicity of cigarette butts」 정보 시트. <a href="https://www.ecotoxcentre.ch/media/194900/2019_zigarettenstummel_en.pdf" target="_blank" rel="noopener">ecotoxcentre.ch (PDF)</a></li>
+        <li>중앙일보, 「담배꽁초는 쓰레기가 아닙니다, 유해 폐기물입니다」 (2019. 3. 12.). <a href="https://www.joongang.co.kr/article/23409001" target="_blank" rel="noopener">joongang.co.kr</a></li>
+        <li>국가법령정보센터, 「국민건강증진법」 및 「서울특별시 금연환경 조성 및 간접흡연 피해방지조례」. <a href="https://www.law.go.kr/LSW/ordinInfoR.do?ordinSeq=2171803" target="_blank" rel="noopener">law.go.kr</a></li>
+        <li>송파구 보건소, 「금연환경조성사업」. <a href="https://www.songpa.go.kr/ehealth/contents.do?key=4548" target="_blank" rel="noopener">songpa.go.kr</a></li>
+        <li>송파구 보건소, 「금연클리닉운영」. <a href="https://www.songpa.go.kr/ehealth/contents.do?key=4549" target="_blank" rel="noopener">songpa.go.kr</a></li>
+        <li>강동구청, 「분야별 주요 민원 전화번호」 (2026. 4. 1. 기준). <a href="https://gangdong.go.kr/web/newportal/contents/gdp_001_001_009" target="_blank" rel="noopener">gangdong.go.kr</a></li>
+        <li>강동구청 보도자료, 「"금연은 혼자 견디는 것이 아닙니다"...강동구, 전문 상담사와 함께하는 금연 클리닉 연중 운영」 (2026. 6. 1.). <a href="https://gangdong.go.kr/web/newportal/press/15200" target="_blank" rel="noopener">gangdong.go.kr</a></li>
+        <li>대한민국 정책브리핑, 「쓰레기 무단 투기, 이제는 멈추어야 할 때!」 (2025. 11. 18.). <a href="https://www.korea.kr/news/reporterView.do?newsId=148954441" target="_blank" rel="noopener">korea.kr</a></li>
+        <li>파이낸셜뉴스, 「구청이냐 보건소냐… 단속 주체 달라 담배꽁초만 '수북이'」 (2025. 8. 5.). <a href="https://www.fnnews.com/news/202508051738023295" target="_blank" rel="noopener">fnnews.com</a></li>
+        <li>서울특별시, 서울스마트 불편신고. <a href="https://smartreport.seoul.go.kr/w100/w143.do" target="_blank" rel="noopener">smartreport.seoul.go.kr</a></li>
+        <li>금연길라잡이, 금연상담전화 1544-9030. <a href="https://www.nosmokeguide.go.kr/helpness/counsel" target="_blank" rel="noopener">nosmokeguide.go.kr</a></li>
+      </ol>
+      <p class="src-note">링크 확인일: 2026년 12월 19일.</p>
+    </section>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>담배꽁초 위험지도</strong> · 환경 탐구 과제로 제작한 모둠 웹사이트입니다.</p>
+    <p class="small">현장 사진: 네이버 거리뷰 화면 캡처(2026년). 지도: © OpenStreetMap 기여자 · © CARTO. 장소 데이터는 <a href="https://github.com/u4nsei/smoke-free-map" target="_blank" rel="noopener">GitHub 저장소</a>의 <code>js/data.js</code>에서 수정할 수 있습니다.</p>
+  </div>
+</footer>
+
+<!-- 상세 정보 시트 -->
+<div id="sheet-backdrop" class="sheet-backdrop" hidden></div>
+<article id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+  <button type="button" id="sheet-close" class="sheet-close" aria-label="닫기">×</button>
+  <div class="sheet-scroll">
+    <div class="gallery-wrap">
+      <div id="sheet-gallery" class="gallery"></div>
+      <div class="gallery-nav" id="gallery-nav" hidden>
+        <button type="button" id="gal-prev" class="gal-btn" aria-label="이전 사진">‹</button>
+        <span id="gal-count" class="gal-count">1 / 2</span>
+        <button type="button" id="gal-next" class="gal-btn" aria-label="다음 사진">›</button>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <p class="sheet-kicker"><span id="sheet-num" class="sheet-num">1</span><span id="sheet-area" class="tag">천호동</span></p>
+      <h2 id="sheet-title"></h2>
+      <p class="sheet-address" id="sheet-address"></p>
+      <p class="sheet-summary" id="sheet-summary"></p>
+      <h3>현장에서 본 것</h3>
+      <p id="sheet-scene"></p>
+      <h3>지나갈 때 주의할 점</h3>
+      <ul id="sheet-tips" class="tips"></ul>
+      <p class="coord" id="sheet-coord"></p>
+      <div class="sheet-links">
+        <a id="link-naver" class="btn primary" href="#" target="_blank" rel="noopener">네이버지도에서 보기</a>
+        <a id="link-kakao" class="btn" href="#" target="_blank" rel="noopener">카카오맵에서 보기</a>
+        <a id="link-directions" class="btn" href="#" target="_blank" rel="noopener">구글 길찾기</a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

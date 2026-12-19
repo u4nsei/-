@@ -43,15 +43,15 @@
     var icon = L.divIcon({
       className: "school-wrap",
       html: '<span class="school-pin"><span class="school-star">★</span></span>',
-      iconSize: [40, 50],
-      iconAnchor: [20, 47],
+      iconSize: [36, 36],
+      iconAnchor: [18, 18],
       tooltipAnchor: [0, 0]
     });
     var marker = L.marker([SCHOOL.lat, SCHOOL.lng], { icon: icon, title: SCHOOL.name, zIndexOffset: 1000, keyboard: true });
     marker.bindTooltip(SCHOOL.shortName, {
       permanent: true,
       direction: "left",
-      offset: [-16, -26],
+      offset: [-20, 0],
       className: "school-tip",
       opacity: 1
     });

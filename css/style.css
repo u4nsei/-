@@ -158,16 +158,6 @@ code {
   font-size: 18px;
   line-height: 1;
 }
-.school-pin::after {
-  content: "";
-  position: absolute;
-  left: 50%; bottom: -11px;
-  transform: translateX(-50%);
-  border-left: 7px solid transparent;
-  border-right: 7px solid transparent;
-  border-top: 11px solid #2a175c;
-  filter: drop-shadow(0 2px 2px rgba(27, 14, 62, .35));
-}
 .school-star { display: block; transform: translateY(-1px); text-shadow: 0 1px 1px rgba(0, 0, 0, .3); }
 .leaflet-tooltip.school-tip {
   background: #2f1b6b;

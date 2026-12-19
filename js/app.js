@@ -25,10 +25,9 @@
     attributionControl: true
   }).setView([37.532, 127.128], 13);
 
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-    subdomains: "abcd",
-    maxZoom: 20,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
   }).addTo(map);
 
   var placeLayer = L.layerGroup().addTo(map);
@@ -47,9 +46,18 @@
     });
   }
 
+  var AREA_ORDER = ["cheonho", "seongnae", "jamsil"];
+
   function filteredPlaces() {
-    if (state.area === "all") return PLACES.slice();
-    return PLACES.filter(function (p) { return p.area === state.area; });
+    var items = PLACES.slice();
+    if (state.area !== "all") {
+      return items.filter(function (p) { return p.area === state.area; });
+    }
+    // 전체 보기에서는 동네별로 묶어서 보여 줍니다.
+    return items.sort(function (a, b) {
+      var diff = AREA_ORDER.indexOf(a.area) - AREA_ORDER.indexOf(b.area);
+      return diff !== 0 ? diff : a.id - b.id;
+    });
   }
 
   function renderMarkers() {

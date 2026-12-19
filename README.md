@@ -46,4 +46,4 @@ images/         현장 사진 (네이버 거리뷰 캡처에서 상하단 UI를 
 
 ## 지도
 
-Leaflet 1.9.4와 OpenStreetMap / CARTO 무료 타일을 사용합니다. 별도 API 키는 필요 없습니다.
+Leaflet 1.9.4와 OpenStreetMap 기본 타일을 사용합니다. 별도 API 키는 필요 없습니다.

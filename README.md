@@ -2,8 +2,8 @@
 
 환경 탐구 과제로 만든 모둠 웹사이트입니다. 강동구 천호·성내·둔촌과 송파구 잠실에서 찾은 담배꽁초가 많이 버려지는 곳 9곳을 지도에 표시하고, 현장 사진과 주의할 점, 담배 성분과 지나갈 때의 행동강령을 정리했습니다.
 
-- 사이트 주소: https://u4nsei.github.io/smoke-free-map/ (GitHub Pages)
-- 저장소: https://github.com/u4nsei/smoke-free-map
+- 사이트 주소: https://u4nsei.github.io/-/ (GitHub Pages)
+- 저장소: https://github.com/u4nsei/-
 
 ## 페이지 구성
 

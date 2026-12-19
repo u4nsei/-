@@ -59,13 +59,14 @@ code {
 .tab {
   flex: 1 1 0;
   text-align: center;
-  padding: 14px 8px 12px;
+  padding: 13px 4px 11px;
   color: var(--muted);
   text-decoration: none;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 14.5px;
   border-bottom: 3px solid transparent;
   transition: color .15s, border-color .15s;
+  white-space: nowrap;
 }
 .tab:hover { color: var(--ink); }
 .tab.is-active { color: var(--green); border-bottom-color: var(--green); }
@@ -107,6 +108,7 @@ code {
 .map-frame { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #e9ece7; box-shadow: var(--shadow); }
 #map { width: 100%; height: clamp(330px, 48vh, 540px); z-index: 1; background: #e9ece7; }
 .map-note { margin: 8px 2px 0; font-size: 12px; color: var(--muted); }
+.photo-note { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); line-height: 1.6; }
 .map-legend { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
 .map-legend span { display: inline-flex; align-items: center; gap: 5px; }
 
@@ -138,6 +140,64 @@ code {
 .pop-title { font-weight: 700; display: block; margin-bottom: 2px; }
 .pop-note { color: var(--muted); }
 .pop-remove { margin-top: 6px; font-size: 12px; }
+
+/* 영파여고 기준 위치 핀 */
+.school-wrap { background: none; border: 0; }
+.school-pin {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #4b2a9a, #2a175c);
+  border: 3px solid #fff;
+  box-shadow: 0 3px 10px rgba(27, 14, 62, .45);
+  color: #ffe27a;
+  font-size: 18px;
+  line-height: 1;
+}
+.school-pin::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -11px;
+  transform: translateX(-50%);
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 11px solid #2a175c;
+  filter: drop-shadow(0 2px 2px rgba(27, 14, 62, .35));
+}
+.school-star { display: block; transform: translateY(-1px); text-shadow: 0 1px 1px rgba(0, 0, 0, .3); }
+.leaflet-tooltip.school-tip {
+  background: #2f1b6b;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  padding: 4px 12px 5px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(27, 14, 62, .4);
+}
+.leaflet-tooltip-top.school-tip::before { border-top-color: #2f1b6b; }
+.school-mini {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: linear-gradient(145deg, #4b2a9a, #2a175c);
+  color: #ffe27a; font-size: 10px; font-style: normal; line-height: 1; flex: none;
+}
+.legend-school { color: #2f1b6b; font-weight: 700; }
+.school-line {
+  display: flex; align-items: center; gap: 7px;
+  margin: -4px 0 12px !important;
+  padding: 8px 10px;
+  background: #f1edfa;
+  border: 1px solid #d9cff2;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: #3a2a68 !important;
+}
+.school-line b { color: #2f1b6b; }
 
 /* 위치 찍기 배너 */
 .pick-banner {
@@ -228,6 +288,23 @@ code {
 .mini-btn { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 3px 8px; font-size: 11.5px; cursor: pointer; color: var(--ink-2); }
 .mini-btn:hover { border-color: #aab5ae; }
 .mini-btn.danger { color: #a33622; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.search-row { display: flex; gap: 8px; }
+.search-row input { flex: 1 1 auto; min-width: 0; }
+.search-row .btn { flex: none; }
+.search-note { margin: 8px 0 10px !important; font-size: 12.5px !important; color: var(--muted) !important; line-height: 1.5; }
+.search-results { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; }
+.search-results:empty { display: none; }
+.result-btn { width: 100%; text-align: left; display: grid; gap: 2px; border: 1px solid var(--line); background: #fafbf9; border-radius: 8px; padding: 9px 11px; cursor: pointer; font: inherit; color: inherit; }
+.result-btn:hover { border-color: #9fb0a6; background: #fff; }
+.result-btn strong { font-size: 14px; }
+.result-btn span { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.result-btn em { font-style: normal; font-size: 11.5px; color: var(--green); font-weight: 700; }
+.search-status { margin: 0 0 6px !important; font-size: 12.5px; color: var(--ink-2); }
+.search-status:empty { display: none; }
+.search-credit { margin: 0 0 12px !important; font-size: 11.5px !important; color: var(--muted) !important; }
+.report-divider { border-top: 1px solid var(--line-2); margin: 12px 0; }
 
 /* ---------- 버튼 ---------- */
 .btn {

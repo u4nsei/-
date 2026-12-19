@@ -15,14 +15,15 @@
   <div class="wrap">
     <p class="eyebrow">환경 탐구 과제</p>
     <h1>담배꽁초 위험지도</h1>
-    <p class="lead">강동구 천호·성내·둔촌과 송파구 잠실에서 직접 찾은 담배꽁초가 많이 버려지는 곳 9곳을 기록했습니다. 지도에서 장소를 누르면 현장 사진과 주의할 점, 담배 성분과 지나갈 때의 행동강령을 볼 수 있습니다.</p>
+    <p class="lead">강동구 천호·성내·둔촌과 송파구 잠실에서 직접 찾은 담배꽁초가 많이 버려지는 곳 9곳을 기록했습니다. 지도에서 장소를 누르면 현장 사진과 주의할 점을 볼 수 있고, 기준 위치인 영파여고도 지도에 함께 표시합니다.</p>
   </div>
 </header>
 
 <nav class="tabs" aria-label="페이지 구성">
   <div class="wrap tabs-inner">
     <a href="#map" class="tab is-active" data-tab="map" aria-current="page">위험지도</a>
-    <a href="#info" class="tab" data-tab="info">정보 · 행동강령</a>
+    <a href="#ingredients" class="tab" data-tab="ingredients">담배 정보</a>
+    <a href="#rules" class="tab" data-tab="rules">행동강령</a>
   </div>
 </nav>
 
@@ -54,6 +55,7 @@
           <span><i class="dot" style="background:#a96c16"></i>성내·둔촌동</span>
           <span><i class="dot" style="background:#2f6388"></i>잠실</span>
           <span><i class="dot report-dot"></i>내 제보(이 브라우저만)</span>
+          <span class="legend-school"><i class="school-mini">★</i>영파여고(기준 위치)</span>
         </div>
       </div>
 
@@ -61,20 +63,37 @@
         <div class="list-head">
           <h2 id="list-title">전체 9곳</h2>
           <p>카드를 누르면 사진과 자세한 내용이 열립니다.</p>
+          <p class="school-line"><i class="school-mini">★</i><span>기준 위치: <b>영파여고</b> (서울 송파구 올림픽로 565)</span></p>
         </div>
         <ol id="place-list" class="place-list"></ol>
 
         <section class="report-box" aria-labelledby="report-title">
           <h2 id="report-title">모둠원 추가 제보</h2>
-          <p>현장에서 새로 찾은 곳을 이 브라우저에 임시로 찍어 둘 수 있습니다. <strong>이 브라우저에만 저장</strong>되고 다른 기기나 사이트 방문자에게는 보이지 않습니다. 사이트에 정식으로 올리려면 저장소의 <code>js/data.js</code>에 항목을 추가하세요.</p>
+          <p>현장에서 새로 찾은 곳을 이 브라우저에 임시로 저장할 수 있습니다. <strong>이 브라우저에만 저장</strong>되고 다른 기기나 방문자에게는 보이지 않습니다. 사이트에 정식으로 올리려면 저장소의 <code>js/data.js</code>에 항목을 추가하세요.</p>
+
+          <form id="search-form" class="search-row" role="search">
+            <label class="sr-only" for="place-search">가게 이름이나 주소 검색</label>
+            <input id="place-search" name="q" type="search" maxlength="80" autocomplete="off" placeholder="가게 이름·주소 검색 (예: 보성갈비, 천호대로157길 37)">
+            <button type="submit" id="search-btn" class="btn primary">검색</button>
+          </form>
+          <p class="search-note">지도에 안 뜨는 작은 가게는 네이버지도에서 주소를 복사해 검색해 보세요. 그래도 안 나오면 아래 '지도에서 직접 찍기'로 위치를 지정할 수 있습니다.</p>
+          <ul id="search-results" class="search-results" aria-live="polite"></ul>
+          <p id="search-status" class="search-status" role="status"></p>
+          <p class="search-credit">검색 결과: © OpenStreetMap 기여자 (Nominatim · Photon)</p>
+
+          <div class="report-divider"></div>
+
           <div class="report-actions">
-            <button type="button" id="pick-start" class="btn">지도에서 위치 찍기</button>
+            <button type="button" id="pick-start" class="btn">지도에서 직접 찍기</button>
             <span id="pick-status" class="pick-status"></span>
           </div>
           <form id="report-form" hidden>
             <p class="picked-coord">선택한 위치: <span id="picked-coord"></span></p>
             <label for="report-name">장소 이름
               <input id="report-name" name="name" maxlength="40" required placeholder="예: 천호역 3번 출구 앞">
+            </label>
+            <label for="report-address">주소 (검색 결과로 채워집니다. 수정 가능)
+              <input id="report-address" name="address" maxlength="120" placeholder="예: 서울 강동구 천호대로157길 37">
             </label>
             <label for="report-note">어떤 점이 문제인지
               <input id="report-note" name="note" maxlength="120" placeholder="예: 저녁마다 건물 입구 앞에 사람이 서서 피움">
@@ -88,15 +107,17 @@
         </section>
       </div>
     </div>
+
+    <p class="photo-note">현장 사진은 2026년 6월(맷돌순두부 옆 골목은 2026년 1월) 네이버 거리뷰 화면을 캡처한 뒤 화면 테두리와 지도 부분을 잘라낸 것입니다. 사진에 나오는 행인의 얼굴은 원본에서 가려져 있습니다. 시간이 지나면 간판이나 가게가 바뀌었을 수 있습니다.</p>
   </section>
 
-  <!-- ===================== 2. 정보 · 행동강령 ===================== -->
-  <section id="panel-info" class="panel info" aria-label="정보와 행동강령" hidden>
+  <!-- ===================== 2. 담배 정보 ===================== -->
+  <section id="panel-ingredients" class="panel info" aria-label="담배 정보" hidden>
 
     <div class="info-intro">
-      <p class="eyebrow">정보 · 행동강령</p>
+      <p class="eyebrow">담배 정보</p>
       <h2>담배와 담배꽁초가 몸과 환경에 미치는 영향</h2>
-      <p>담배 연기에는 어떤 성분이 들어 있고, 버려진 담배꽁초는 어디로 갈까요. 아래 내용은 보건복지부, 질병관리청, 식품의약품안전처, 환경부 등 공식 자료와 연구 결과를 바탕으로 정리했습니다. 출처는 문서 맨 아래에 있습니다.</p>
+      <p>담배 연기에는 어떤 성분이 들어 있고, 버려진 담배꽁초는 어디로 갈까요. 보건복지부, 질병관리청, 식품의약품안전처, 환경부 등 공식 자료와 연구 결과를 바탕으로 정리했습니다. 출처는 이 페이지 맨 아래에 있습니다.</p>
     </div>
 
     <!-- 주요 수치 -->
@@ -171,6 +192,34 @@
         <p>길에 버려진 꽁초는 바람이나 빗물을 타고 빗물받이와 하수구로 들어가 하천과 바다로 흘러갑니다. 한 연구에서는 담배 필터 1개에서 14일 동안 하루 약 100개의 미세섬유가 떨어져 나오는 것으로 측정됐습니다.</p>
       </div>
     </section>
+
+    <!-- 출처 -->
+    <section class="info-section sources" id="sources-ingredients">
+      <h3>출처</h3>
+      <ol>
+        <li>질병관리청 국가건강정보포털, 「흡연」. <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6764" target="_blank" rel="noopener">health.kdca.go.kr</a></li>
+        <li>식품의약품안전처, 「정보공개 대상 성분 목록」. <a href="https://mfds.go.kr/wpge/m_1269/tobacco/de150101l001.do" target="_blank" rel="noopener">mfds.go.kr</a></li>
+        <li>보건복지부 보도자료, 「담배 유해성분, '10년 만에 공개' 길 열린다」 (2023. 10. 6.). <a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0027&amp;list_no=378471&amp;mid=a10503000000" target="_blank" rel="noopener">mohw.go.kr</a></li>
+        <li>환경부·대한민국 정책브리핑, 「담배꽁초에서 플라스틱 분리해 재활용…환경부·강북구 시범사업」 (2021. 9. 24.). <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148893501" target="_blank" rel="noopener">korea.kr</a></li>
+        <li>그린포스트코리아, 「버려진 담배 속 미세플라스틱의 습격」 (2022. 5. 25.). 환경부 '담배꽁초 관리체계 마련 연구용역 보고서'(2020) 인용. <a href="https://www.greenpostkorea.co.kr/news/articleView.html?idxno=200833" target="_blank" rel="noopener">greenpostkorea.co.kr</a></li>
+        <li>서울경제, 「미세 플라스틱 쏟아내는 담배 꽁초…'담뱃갑에 경고 문구 표기를'」 (2024. 8. 16.). <a href="https://www.sedaily.com/article/13938853" target="_blank" rel="noopener">sedaily.com</a></li>
+        <li>Slaughter E. 외, 「Toxicity of cigarette butts, and their chemical components, to marine and freshwater fish」 (2011), PMC3088407. <a href="https://ncbi.nlm.nih.gov/pmc/articles/PMC3088407/" target="_blank" rel="noopener">ncbi.nlm.nih.gov</a></li>
+        <li>Nitschke T. 외, 「Smokers' behaviour and the toxicity of cigarette filters to aquatic life」, Microplastics and Nanoplastics (2023). <a href="https://link.springer.com/article/10.1186/s43591-022-00050-2" target="_blank" rel="noopener">link.springer.com</a></li>
+        <li>Ecotox Centre, 「Ecotoxicity of cigarette butts」 정보 시트. <a href="https://www.ecotoxcentre.ch/media/194900/2019_zigarettenstummel_en.pdf" target="_blank" rel="noopener">ecotoxcentre.ch (PDF)</a></li>
+        <li>중앙일보, 「담배꽁초는 쓰레기가 아닙니다, 유해 폐기물입니다」 (2019. 3. 12.). <a href="https://www.joongang.co.kr/article/23409001" target="_blank" rel="noopener">joongang.co.kr</a></li>
+      </ol>
+      <p class="src-note">링크 확인일: 2026년 12월 19일.</p>
+    </section>
+  </section>
+
+  <!-- ===================== 3. 행동강령 ===================== -->
+  <section id="panel-rules" class="panel info" aria-label="행동강령" hidden>
+
+    <div class="info-intro">
+      <p class="eyebrow">행동강령</p>
+      <h2>흡연이 많은 곳을 지날 때 어떻게 해야 할까</h2>
+      <p>위험지도에 찍은 장소처럼 담배 냄새가 잦은 곳을 지날 때 지킬 수칙과, 금연구역 흡연·담배꽁초 무단투기를 봤을 때 신고하고 도움을 받는 방법입니다. 출처는 이 페이지 맨 아래에 있습니다.</p>
+    </div>
 
     <!-- 행동강령 -->
     <section class="info-section">
@@ -250,26 +299,10 @@
       </div>
     </section>
 
-    <!-- 사진 안내 -->
-    <section class="info-section">
-      <h3>현장 사진 안내</h3>
-      <p>위험지도의 현장 사진은 2026년 6월(맷돌순두부 옆 골목은 2026년 1월) 네이버 거리뷰 화면을 캡처한 뒤 화면 테두리와 지도 부분을 잘라낸 것입니다. 사진에 나오는 행인의 얼굴은 원본에서 가려져 있습니다. 시간이 지나면 간판이나 가게가 바뀌었을 수 있습니다.</p>
-    </section>
-
     <!-- 출처 -->
-    <section class="info-section sources" id="sources">
+    <section class="info-section sources" id="sources-rules">
       <h3>출처</h3>
       <ol>
-        <li>질병관리청 국가건강정보포털, 「흡연」. <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6764" target="_blank" rel="noopener">health.kdca.go.kr</a></li>
-        <li>식품의약품안전처, 「정보공개 대상 성분 목록」. <a href="https://mfds.go.kr/wpge/m_1269/tobacco/de150101l001.do" target="_blank" rel="noopener">mfds.go.kr</a></li>
-        <li>보건복지부 보도자료, 「담배 유해성분, '10년 만에 공개' 길 열린다」 (2023. 10. 6.). <a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0027&amp;list_no=378471&amp;mid=a10503000000" target="_blank" rel="noopener">mohw.go.kr</a></li>
-        <li>환경부·대한민국 정책브리핑, 「담배꽁초에서 플라스틱 분리해 재활용…환경부·강북구 시범사업」 (2021. 9. 24.). <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148893501" target="_blank" rel="noopener">korea.kr</a></li>
-        <li>그린포스트코리아, 「버려진 담배 속 미세플라스틱의 습격」 (2022. 5. 25.). 환경부 '담배꽁초 관리체계 마련 연구용역 보고서'(2020) 인용. <a href="https://www.greenpostkorea.co.kr/news/articleView.html?idxno=200833" target="_blank" rel="noopener">greenpostkorea.co.kr</a></li>
-        <li>서울경제, 「미세 플라스틱 쏟아내는 담배 꽁초…'담뱃갑에 경고 문구 표기를'」 (2024. 8. 16.). <a href="https://www.sedaily.com/article/13938853" target="_blank" rel="noopener">sedaily.com</a></li>
-        <li>Slaughter E. 외, 「Toxicity of cigarette butts, and their chemical components, to marine and freshwater fish」 (2011), PMC3088407. <a href="https://ncbi.nlm.nih.gov/pmc/articles/PMC3088407/" target="_blank" rel="noopener">ncbi.nlm.nih.gov</a></li>
-        <li>Nitschke T. 외, 「Smokers' behaviour and the toxicity of cigarette filters to aquatic life」, Microplastics and Nanoplastics (2023). <a href="https://link.springer.com/article/10.1186/s43591-022-00050-2" target="_blank" rel="noopener">link.springer.com</a></li>
-        <li>Ecotox Centre, 「Ecotoxicity of cigarette butts」 정보 시트. <a href="https://www.ecotoxcentre.ch/media/194900/2019_zigarettenstummel_en.pdf" target="_blank" rel="noopener">ecotoxcentre.ch (PDF)</a></li>
-        <li>중앙일보, 「담배꽁초는 쓰레기가 아닙니다, 유해 폐기물입니다」 (2019. 3. 12.). <a href="https://www.joongang.co.kr/article/23409001" target="_blank" rel="noopener">joongang.co.kr</a></li>
         <li>국가법령정보센터, 「국민건강증진법」 및 「서울특별시 금연환경 조성 및 간접흡연 피해방지조례」. <a href="https://www.law.go.kr/LSW/ordinInfoR.do?ordinSeq=2171803" target="_blank" rel="noopener">law.go.kr</a></li>
         <li>송파구 보건소, 「금연환경조성사업」. <a href="https://www.songpa.go.kr/ehealth/contents.do?key=4548" target="_blank" rel="noopener">songpa.go.kr</a></li>
         <li>송파구 보건소, 「금연클리닉운영」. <a href="https://www.songpa.go.kr/ehealth/contents.do?key=4549" target="_blank" rel="noopener">songpa.go.kr</a></li>

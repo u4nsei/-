@@ -50,8 +50,8 @@
     var marker = L.marker([SCHOOL.lat, SCHOOL.lng], { icon: icon, title: SCHOOL.name, zIndexOffset: 1000, keyboard: true });
     marker.bindTooltip(SCHOOL.shortName, {
       permanent: true,
-      direction: "top",
-      offset: [0, -40],
+      direction: "left",
+      offset: [-16, -26],
       className: "school-tip",
       opacity: 1
     });
@@ -149,7 +149,7 @@
 
       var img = document.createElement("img");
       img.className = "card-thumb";
-      img.src = p.photos[0].src;
+      img.src = p.thumb || p.photos[0].src;
       img.alt = "";
       img.loading = "lazy";
       img.width = 76;
@@ -572,7 +572,8 @@
           if (!isFinite(lat) || !isFinite(lng)) return;
           var nm = it.name || String(it.display_name || "").split(",")[0].trim();
           if (!nm) return;
-          out.push({ name: String(nm), address: String(it.display_name || ""), lat: lat, lng: lng });
+          var nomAddr = String(it.display_name || "").replace(/,\s*대한민국$/, "");
+          out.push({ name: String(nm), address: nomAddr, lat: lat, lng: lng });
         });
       }
 
@@ -608,6 +609,9 @@
         });
         if (!dup) picked.push(r);
       });
+      // 이 지역(50km 안) 결과가 있으면 먼 곳 결과는 접어 둡니다.
+      var local = picked.filter(function (r) { return r.dist <= 50; });
+      if (local.length) picked = local;
       return picked.slice(0, 7);
     });
   }

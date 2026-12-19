@@ -180,6 +180,7 @@ code {
   box-shadow: 0 3px 10px rgba(27, 14, 62, .4);
 }
 .leaflet-tooltip-top.school-tip::before { border-top-color: #2f1b6b; }
+.leaflet-tooltip-left.school-tip::before { border-left-color: #2f1b6b; }
 .school-mini {
   display: inline-flex; align-items: center; justify-content: center;
   width: 18px; height: 18px; border-radius: 50%;

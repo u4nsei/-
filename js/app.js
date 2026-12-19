@@ -118,6 +118,54 @@
     if (SCHOOL) pts.push([SCHOOL.lat, SCHOOL.lng]);
     var bounds = L.latLngBounds(pts);
     map.fitBounds(bounds, { padding: [36, 36], maxZoom: 15 });
+    window.setTimeout(spreadPins, 30);
+  }
+
+  /* 지도를 멀리 봤을 때 가까이 붙은 핀들이 서로 가리지 않도록 살짝만 벌려 둡니다.
+     (좌표 자체는 그대로이고, 가까이 확대하면 원래 자리로 돌아옵니다.) */
+  function spreadPins() {
+    var items = filteredPlaces();
+    items.forEach(function (p) {
+      var m = markerById[p.id];
+      var el = m && m.getElement();
+      var pin = el && el.querySelector(".pin");
+      if (pin) pin.style.transform = "";
+    });
+    if (map.getZoom() >= 15) return;
+    var pts = [];
+    items.forEach(function (p) {
+      var m = markerById[p.id];
+      if (!m || !m.getElement()) return;
+      pts.push({ p: p, xy: map.latLngToLayerPoint(m.getLatLng()) });
+    });
+    var groups = [];
+    pts.forEach(function (pt) {
+      var found = null;
+      for (var i = 0; i < groups.length; i++) {
+        for (var j = 0; j < groups[i].length; j++) {
+          if (groups[i][j].xy.distanceTo(pt.xy) < 30) { found = groups[i]; break; }
+        }
+        if (found) break;
+      }
+      if (found) found.push(pt); else groups.push([pt]);
+    });
+    groups.forEach(function (g) {
+      if (g.length < 2) return;
+      var cx = 0, cy = 0;
+      g.forEach(function (o) { cx += o.xy.x; cy += o.xy.y; });
+      cx /= g.length; cy /= g.length;
+      var R = Math.min(26, 10 + g.length * 4);
+      g.forEach(function (o, i) {
+        var ang = (-Math.PI / 2) + (2 * Math.PI * i) / g.length;
+        var dx = (cx + Math.cos(ang) * R) - o.xy.x;
+        var dy = (cy + Math.sin(ang) * R) - o.xy.y;
+        dx = Math.max(-20, Math.min(20, dx));
+        dy = Math.max(-20, Math.min(20, dy));
+        var m = markerById[o.p.id];
+        var pin = m && m.getElement() && m.getElement().querySelector(".pin");
+        if (pin) pin.style.transform = "translate(" + Math.round(dx) + "px," + Math.round(dy) + "px)";
+      });
+    });
   }
 
   /* ---------- 목록 ---------- */
@@ -360,6 +408,8 @@
     showTab(tabFromHash());
   }
   window.addEventListener("hashchange", syncTabFromHash);
+  map.on("zoomend", function () { window.setTimeout(spreadPins, 20); });
+  window.addEventListener("resize", function () { window.setTimeout(spreadPins, 120); });
   tabs.forEach(function (t) {
     t.addEventListener("click", function (e) {
       // 해시가 이미 같아도 탭이 바뀌도록 직접 처리
